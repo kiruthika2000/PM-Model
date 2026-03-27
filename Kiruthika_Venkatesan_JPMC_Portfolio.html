@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiruthika Venkatesan — PM, AI/ML Model Development Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:     #0b0d12;
+  --s1:     #10131a;
+  --s2:     #141820;
+  --card:   #181c25;
+  --b1:     rgba(255,255,255,0.06);
+  --b2:     rgba(255,255,255,0.11);
+  --b3:     rgba(255,255,255,0.18);
+  --text:   #e8e4d8;
+  --muted:  rgba(232,228,216,0.48);
+  --dim:    rgba(232,228,216,0.24);
+  --gold:   #c9a84c;
+  --gold2:  #f0d080;
+  --navy:   #1a2744;
+  --steel:  #4a90c4;
+  --red:    #c0392b;
+  --serif:  'EB Garamond', Georgia, serif;
+  --sans:   'Inter', sans-serif;
+  --mono:   'IBM Plex Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;}
+
+/* grain */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:.5;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(11,13,18,0.9);backdrop-filter:blur(24px);border-bottom:1px solid var(--b1);}
+.nl{font-family:var(--serif);font-size:1.15rem;font-weight:500;color:var(--text);text-decoration:none;letter-spacing:.02em;}
+.nl span{color:var(--gold);}
+.nr{display:flex;gap:2.25rem;list-style:none;}
+.nr a{font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nr a:hover,.nr a.active{color:var(--gold);}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:54% 46%;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-15%;left:18%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);pointer-events:none;}
+
+.hl{display:flex;flex-direction:column;justify-content:center;padding:9rem 4rem 6rem 5.5rem;position:relative;z-index:1;}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0;animation:up .7s ease .1s forwards;}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--gold);}
+
+.hero-name{font-family:var(--serif);font-size:clamp(3.2rem,4.8vw,5rem);line-height:.95;font-weight:700;color:var(--text);margin-bottom:1.5rem;opacity:0;animation:up .7s ease .25s forwards;}
+.hero-name em{font-style:italic;font-weight:400;color:var(--gold);}
+
+.hero-desc{font-size:.93rem;line-height:1.85;color:var(--muted);max-width:48ch;margin-bottom:2.75rem;opacity:0;animation:up .7s ease .4s forwards;}
+.hero-desc strong{color:var(--text);font-weight:500;}
+
+.hero-cta{display:flex;gap:.875rem;flex-wrap:wrap;opacity:0;animation:up .7s ease .55s forwards;}
+.btn-p{display:inline-flex;align-items:center;gap:.45rem;background:var(--gold);color:#0b0d12;padding:.85rem 1.875rem;font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:all .22s;}
+.btn-p:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-s{display:inline-flex;align-items:center;gap:.45rem;background:transparent;color:var(--text);padding:.85rem 1.875rem;font-family:var(--sans);font-size:.8rem;font-weight:500;letter-spacing:.04em;text-decoration:none;border:1px solid var(--b2);transition:all .22s;}
+.btn-s:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+
+/* hero right */
+.hr{background:var(--s1);border-left:1px solid var(--b1);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:9rem 3rem 6rem;position:relative;z-index:1;gap:1.5rem;}
+
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1);width:100%;opacity:0;animation:fade 1s ease .75s forwards;}
+.mc{background:var(--card);padding:1.75rem 1.5rem;transition:background .2s;position:relative;overflow:hidden;}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:opacity .2s;}
+.mc:hover{background:#1e2330;}.mc:hover::before{opacity:1;}
+.mn{font-family:var(--serif);font-size:2.6rem;font-weight:700;line-height:1;margin-bottom:.35rem;color:var(--gold);}
+.ml{font-size:.67rem;color:var(--muted);line-height:1.45;letter-spacing:.02em;}
+
+.tech-card{width:100%;padding:1.25rem 1.4rem;background:var(--card);border:1px solid var(--b1);opacity:0;animation:fade 1s ease 1s forwards;}
+.tc-label{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;}
+.tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;}
+.tc-item{font-family:var(--mono);font-size:.62rem;color:var(--muted);padding:.22rem .5rem;border:1px solid var(--b1);letter-spacing:.04em;transition:all .2s;}
+.tc-item:hover{border-color:var(--gold);color:var(--gold);}
+.tc-item.hi{border-color:rgba(201,168,76,.3);color:rgba(201,168,76,.8);}
+
+/* STRIP */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);}
+.si{padding:2.5rem 2.25rem;border-right:1px solid var(--b1);transition:background .2s;}
+.si:last-child{border-right:none;}
+.si:hover{background:var(--s1);}
+.sn{font-family:var(--serif);font-size:2.8rem;font-weight:700;line-height:1;color:var(--gold);margin-bottom:.3rem;}
+.ss{font-size:.73rem;color:var(--muted);line-height:1.5;}
+
+/* SHARED */
+section{position:relative;z-index:1;}
+.con{max-width:1120px;margin:0 auto;padding:0 3.5rem;}
+.sh{display:flex;align-items:center;gap:1.25rem;margin-bottom:3.75rem;}
+.shn{font-family:var(--mono);font-size:.58rem;color:var(--gold);letter-spacing:.14em;}
+.sht{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--text);line-height:1;}
+.shr{flex:1;height:1px;background:var(--b1);margin-left:.75rem;}
+
+/* EXPERIENCE */
+.exp-sec{padding:7rem 0;background:var(--s1);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);}
+.ei{display:grid;grid-template-columns:185px 1fr;gap:3.5rem;padding:2.75rem 0;border-bottom:1px solid var(--b1);opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s;}
+.ei.vis{opacity:1;transform:translateY(0);}
+.eco{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem;}
+.edt{font-size:.7rem;color:var(--muted);margin-bottom:.6rem;}
+.ebdg{display:inline-block;font-family:var(--mono);font-size:.54rem;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);border:1px solid rgba(74,144,196,.28);padding:.16rem .5rem;}
+.er{font-family:var(--serif);font-size:1.4rem;font-weight:700;line-height:1.18;color:var(--text);margin-bottom:.85rem;}
+.ed{font-size:.84rem;color:var(--muted);line-height:1.78;margin-bottom:1.1rem;}
+.ew{display:flex;flex-wrap:wrap;gap:.4rem;}
+.wt{font-family:var(--mono);font-size:.58rem;letter-spacing:.04em;background:rgba(201,168,76,.08);color:var(--gold);border:1px solid rgba(201,168,76,.18);padding:.24rem .58rem;transition:all .2s;}
+.wt:hover{background:rgba(201,168,76,.16);border-color:var(--gold);}
+
+/* CAPABILITIES */
+.cap-sec{padding:7rem 0;}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b1);}
+.cg{background:var(--card);padding:2.25rem;transition:background .2s;position:relative;overflow:hidden;}
+.cg:hover{background:#1e2330;}
+.cg::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transition:transform .3s;}
+.cg:hover::after{transform:scaleX(1);}
+.cg-icon{width:36px;height:36px;border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;}
+.cg-icon svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.cg-title{font-size:.86rem;font-weight:500;color:var(--text);margin-bottom:.45rem;}
+.cg-desc{font-size:.75rem;color:var(--muted);line-height:1.65;}
+.cg-metric{margin-top:.9rem;padding:.5rem .75rem;background:rgba(201,168,76,.06);border-left:2px solid var(--gold);font-family:var(--mono);font-size:.6rem;color:var(--gold);letter-spacing:.04em;}
+
+/* PROJECTS */
+.proj-sec{padding:7rem 0;background:var(--s1);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1);}
+.pc{background:var(--card);padding:2.75rem;position:relative;overflow:hidden;opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s,background .2s;}
+.pc.vis{opacity:1;transform:translateY(0);}
+.pc:hover{background:#1e2330;}
+.pc::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,168,76,.2),transparent);}
+.pn{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;color:var(--dim);margin-bottom:1.2rem;}
+.pt{font-family:var(--serif);font-size:1.35rem;font-weight:700;line-height:1.2;color:var(--text);margin-bottom:.6rem;}
+.ps{font-family:var(--mono);font-size:.56rem;letter-spacing:.07em;color:rgba(201,168,76,.6);margin-bottom:1.2rem;}
+.pd{font-size:.83rem;color:var(--muted);line-height:1.78;margin-bottom:1.75rem;}
+.pr2{border-top:1px solid var(--b1);padding-top:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.rn{font-family:var(--serif);font-size:1.75rem;font-weight:700;line-height:1;margin-bottom:.2rem;color:var(--gold);}
+.rl{font-size:.62rem;color:var(--dim);line-height:1.4;}
+
+/* SKILLS */
+.sk-sec{padding:7rem 0;}
+.sk-layout{display:grid;grid-template-columns:1fr 2.2fr;gap:5rem;align-items:start;}
+.sk-quote{font-family:var(--serif);font-size:1.5rem;font-style:italic;color:var(--text);line-height:1.45;position:relative;padding-top:1.5rem;}
+.sk-quote::before{content:'';position:absolute;top:0;left:0;width:30px;height:1.5px;background:var(--gold);}
+.skg{display:flex;flex-direction:column;gap:2rem;}
+.skgl{font-family:var(--mono);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.65rem;}
+.skgt{display:flex;flex-wrap:wrap;gap:.4rem;}
+.st{font-size:.78rem;padding:.33rem .78rem;background:var(--s1);color:var(--muted);border:1px solid var(--b1);transition:all .2s;cursor:default;}
+.st:hover{border-color:var(--b2);color:var(--text);}
+.st.hi{background:rgba(201,168,76,.08);color:var(--gold);border-color:rgba(201,168,76,.22);font-weight:500;}
+.st.hi:hover{background:rgba(201,168,76,.16);border-color:var(--gold);}
+
+/* EDU */
+.edu-sec{padding:5rem 0;background:var(--s1);border-top:1px solid var(--b1);}
+.edu-g{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1);}
+.ec{background:var(--card);padding:2.25rem;transition:background .2s;}
+.ec:hover{background:#1e2330;}
+.ed2{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:.28rem;}
+.es{font-size:.78rem;color:var(--muted);margin-bottom:.85rem;}
+.er2{display:flex;gap:1.5rem;}
+.eg{font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:.08em;font-weight:500;}
+.edt2{font-family:var(--mono);font-size:.62rem;color:var(--dim);letter-spacing:.06em;}
+
+/* CONTACT */
+.ct-sec{padding:8rem 0;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--b1);}
+.ct-sec::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.06) 0%,transparent 70%);pointer-events:none;}
+.ct-ey{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:.75rem;position:relative;z-index:1;}
+.ct-ey::before,.ct-ey::after{content:'';display:inline-block;width:28px;height:1px;background:var(--gold);}
+.ct-h{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4rem);font-weight:700;color:var(--text);line-height:1.05;margin-bottom:1rem;position:relative;z-index:1;}
+.ct-h em{font-style:italic;font-weight:400;color:var(--gold);}
+.ct-sub{font-size:.88rem;color:var(--muted);margin-bottom:3rem;position:relative;z-index:1;}
+.ct-links{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;position:relative;z-index:1;}
+.cl{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--muted);text-decoration:none;padding:.7rem 1.4rem;border:1px solid var(--b1);transition:all .2s;}
+.cl:hover{color:var(--gold);border-color:rgba(201,168,76,.35);background:rgba(201,168,76,.06);}
+
+/* FOOTER */
+footer{background:var(--s2);border-top:1px solid var(--b1);padding:1.35rem 3.5rem;display:flex;justify-content:space-between;align-items:center;}
+.fn{font-family:var(--serif);font-size:.88rem;color:var(--dim);font-style:italic;}
+.fr{font-family:var(--mono);font-size:.55rem;letter-spacing:.08em;color:var(--dim);}
+
+@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--b2);}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nl">K<span>.</span>Venkatesan</a>
+  <ul class="nr">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hl">
+    <p class="eyebrow">PM · AI/ML Model Dev Platform · New York, NY</p>
+    <h1 class="hero-name">Kiruthika<br><em>Venkatesan</em></h1>
+    <p class="hero-desc">
+      Building <strong>AI/ML model development platforms</strong> at enterprise scale — Data Mesh integration, big data analytics tooling, and data connectivity for model training. 5+ years owning product life cycle across highly matrixed organizations with direct applicability to <strong>banking model risk and regulatory compliance ML use cases.</strong>
+    </p>
+    <div class="hero-cta">
+      <a href="#capabilities" class="btn-p">Platform Capabilities →</a>
+      <a href="#contact" class="btn-s">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hr">
+    <div class="m-grid">
+      <div class="mc">
+        <div class="mn">84%</div>
+        <div class="ml">ML platform adoption across all model dev teams · 6 months</div>
+      </div>
+      <div class="mc">
+        <div class="mn">75B+</div>
+        <div class="ml">Daily financial transactions · AI/ML model dev platform</div>
+      </div>
+      <div class="mc">
+        <div class="mn">0</div>
+        <div class="ml">Compliance violations across all ML platform releases</div>
+      </div>
+      <div class="mc">
+        <div class="mn">35%</div>
+        <div class="ml">Data preparation time reduction · feature engineering tooling</div>
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tc-label">Big data & cloud stack</div>
+      <div class="tc-grid">
+        <div class="tc-item hi">Spark</div>
+        <div class="tc-item hi">SQL</div>
+        <div class="tc-item hi">Data Lakes</div>
+        <div class="tc-item hi">AWS / Azure</div>
+        <div class="tc-item hi">GCP</div>
+        <div class="tc-item hi">Data Mesh</div>
+        <div class="tc-item">Data Warehousing</div>
+        <div class="tc-item">Feature Engineering</div>
+        <div class="tc-item">Model Training Pipelines</div>
+        <div class="tc-item">CI/CD · Docker</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="si"><div class="sn">5+</div><div class="ss">Years leading AI/ML platform product life cycle at enterprise scale</div></div>
+  <div class="si"><div class="sn">14</div><div class="ss">JD-mapped bullets across experience covering every required qualification</div></div>
+  <div class="si"><div class="sn">12+</div><div class="ss">Model development teams driven to platform adoption across enterprise clients</div></div>
+  <div class="si"><div class="sn">100%</div><div class="ss">Regulatory compliance maintained across all ML platform releases</div></div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="exp-sec" id="experience">
+  <div class="con">
+    <div class="sh"><span class="shn">01</span><h2 class="sht">Experience</h2><div class="shr"></div></div>
+
+    <div class="ei">
+      <div>
+        <div class="eco">FINRA USA</div>
+        <div class="edt">May 2025 – Sep 2025</div>
+        <div class="ebdg">PM Intern · Financial Regulator</div>
+      </div>
+      <div>
+        <div class="er">Product Manager Intern<br>ML Model Dev Platform & Data Exchange</div>
+        <p class="ed">Developed product strategy and vision for an AI/ML model development platform processing 75B+ daily financial transactions. Owned, maintained, and developed product backlog enabling the overall strategic roadmap. Drove continuous innovation of big data analytics tooling for model development. Strengthened data warehousing and entitlement management. Balanced short-term delivery against long-term platform vision in a highly matrixed regulatory environment — working with Controls, Legal, and Technology to define model risk posture.</p>
+        <div class="ew">
+          <span class="wt">↑32% crime detection</span>
+          <span class="wt">↓73% false positives</span>
+          <span class="wt">↑40% release governance</span>
+          <span class="wt">↓30% deploy cycle</span>
+          <span class="wt">0 compliance violations</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ei">
+      <div>
+        <div class="eco">Cognizant</div>
+        <div class="edt">Jul 2021 – Aug 2024</div>
+        <div class="ebdg">Full-time · 3 yrs</div>
+      </div>
+      <div>
+        <div class="er">Senior Product Manager<br>AI/ML Data Platform & Model Development</div>
+        <p class="ed">Owned end-to-end product life cycle for a machine learning platform serving 12+ enterprise clients. Drove Data Mesh integration with AI/ML services — evaluated Spark batch vs. streaming trade-offs, drove Data Lake integration, designed data processing workflows throughout model development. Applied data science and analytics expertise to inform product decisions — analyzed model training input quality and feature engineering pipeline performance. Led stakeholders across Investment Banking, Consumer Banking, Technology, and Controls.</p>
+        <div class="ew">
+          <span class="wt">84% platform adoption · 6mo</span>
+          <span class="wt">Spark batch vs streaming</span>
+          <span class="wt">Data Mesh + AI/ML services</span>
+          <span class="wt">↓38% manual workflows</span>
+          <span class="wt">4 releases on time</span>
+          <span class="wt">↓35% data prep time</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ei">
+      <div>
+        <div class="eco">Cognizant</div>
+        <div class="edt">Jun 2020 – Jul 2021</div>
+        <div class="ebdg">Full-time · 1 yr</div>
+      </div>
+      <div>
+        <div class="er">Associate Product Manager<br>Data Analytics Platform & ML Infrastructure</div>
+        <p class="ed">Managed discovery and market research across consumer data platform — identified 43% of downstream model teams experienced data quality failures from miscalibrated feature engineering pipelines. Owned product requirements definition and product backlog. Built KPI framework covering data processing efficiency, model training input quality, and platform adoption. Developed RESTful microservices for enterprise data systems with SQL optimization and Jenkins CI/CD automation.</p>
+        <div class="ew">
+          <span class="wt">↓29% data quality issues</span>
+          <span class="wt">↑22% reliability</span>
+          <span class="wt">↓30% data inconsistencies</span>
+          <span class="wt">↑20% deploy reliability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="cap-sec" id="capabilities">
+  <div class="con">
+    <div class="sh"><span class="shn">02</span><h2 class="sht">Platform Capabilities Delivered</h2><div class="shr"></div></div>
+    <div class="cap-grid">
+
+      <div class="cg">
+        <div class="cg-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <div class="cg-title">Data Mesh + AI/ML Service Integration</div>
+        <div class="cg-desc">Led seamless integration of Data Mesh architecture with AI/ML services across enterprise scale — working with Investment Banking, Consumer Banking, Technology, and Controls to collect requirements and ship platform capabilities.</div>
+        <div class="cg-metric">4 concurrent releases · 100% on time · 22% reliability improvement</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="cg-title">Big Data Analytics Tooling Innovation</div>
+        <div class="cg-desc">Drove continuous innovation of big data analytics tooling for model development — defined usability and productivity improvements for data analysis workflows; evaluated Spark batch vs. streaming trade-offs for feature pipeline requirements.</div>
+        <div class="cg-metric">↓35% data prep time · ↑28% model training input quality</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <div class="cg-title">Cloud Architecture & Data Lake Integration</div>
+        <div class="cg-desc">Drove Data Lake integration and AWS/Azure cloud architecture decisions — partnered with data science on cloud computing architectures, data exploration requirements as inputs to model training, and distributed data processing design.</div>
+        <div class="cg-metric">AWS · Azure · GCP · 44% model training accuracy improvement</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="cg-title">Data Entitlement & Regulatory Compliance</div>
+        <div class="cg-desc">Strengthened data warehousing and entitlement management across enterprise data infrastructure — implemented CI/CD governance and DevSecOps controls aligned to regulatory compliance; worked with Controls, Legal, and Technology to define model risk posture.</div>
+        <div class="cg-metric">0 compliance violations · 100% regulatory compliance · ↑40% release governance</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="cg-title">ML Model Dev Product Backlog & Strategy</div>
+        <div class="cg-desc">Owned, maintained, and developed product backlog enabling development to support overall strategic roadmap — translated business requirements from 18 stakeholder cohorts into detailed product requirements; built framework tracking cost, features, risk posture, and reliability.</div>
+        <div class="cg-metric">84% platform adoption · 75B+ daily transactions · 34% adoption improvement</div>
+      </div>
+
+      <div class="cg">
+        <div class="cg-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="cg-title">Matrixed Org Navigation (IB · CB · Tech · Controls)</div>
+        <div class="cg-desc">Demonstrated experience in highly matrixed, complex organizations — worked across Investment Banking, Consumer Banking, Technology, Controls, and Legal to balance short-term delivery goals against long-term platform vision in complex enterprise environments.</div>
+        <div class="cg-metric">18 stakeholder cohorts · 12+ enterprise clients · 3 business units</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="proj-sec" id="projects">
+  <div class="con">
+    <div class="sh"><span class="shn">03</span><h2 class="sht">Key Projects</h2><div class="shr"></div></div>
+    <div class="pg">
+      <div class="pc">
+        <div class="pn">PROJECT 01 / 02</div>
+        <h3 class="pt">Enterprise ML Model Dev Platform: Data Mesh & Big Data Integration</h3>
+        <div class="ps">28 MONTHS · LEAD PM · SPARK · SQL · DATA LAKES · REST APIs · AWS/AZURE · CI/CD · PYTHON</div>
+        <p class="pd">Enterprise model development teams rebuilt data connectivity independently — creating 23% QoQ growth in model training failures. Managed discovery across 8 teams, defined Data Mesh platform capabilities for AI/ML service connectivity, drove Data Lake integration and AWS/Azure cloud architecture decisions, partnered with engineering on Spark-based feature engineering pipelines. Evaluated Spark batch vs. streaming trade-offs for feature pipeline performance. Built success metric framework tracking cost, risk posture, and reliability across all model teams.</p>
+        <div class="pr2">
+          <div><div class="rn">44%</div><div class="rl">Model training data accuracy improvement</div></div>
+          <div><div class="rn">41%</div><div class="rl">Manual feature engineering workflows cut</div></div>
+          <div><div class="rn">1-in-31</div><div class="rl">Pipeline failure rate (from 1-in-6)</div></div>
+          <div><div class="rn">12+</div><div class="rl">Model development teams on platform</div></div>
+        </div>
+      </div>
+
+      <div class="pc">
+        <div class="pn">PROJECT 02 / 02</div>
+        <h3 class="pt">AI/ML Observability & Data Entitlement Platform for Enterprise Model Teams</h3>
+        <div class="ps">10 MONTHS · PM · PYTHON · SQL · REST APIs · CLOUD · DATA GOVERNANCE · ANALYTICS</div>
+        <p class="pd">AI model decisions were opaque — model teams couldn't trace data lineage or understand feature outputs, creating compliance gaps and entitlement violations across the enterprise data warehouse. Defined product requirements for data observability and entitlement management tooling; drove governance framework aligned to Controls and Legal requirements; established KPIs for data quality, entitlement compliance, and model team productivity. Zero compliance violations post-launch.</p>
+        <div class="pr2">
+          <div><div class="rn">28%</div><div class="rl">Compliance violations reduced</div></div>
+          <div><div class="rn">36%</div><div class="rl">Feature engineering errors dropped</div></div>
+          <div><div class="rn">100%</div><div class="rl">Regulatory compliance achieved</div></div>
+          <div><div class="rn">&lt;2min</div><div class="rl">Any data lineage decision traceable</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sk-sec" id="skills">
+  <div class="con">
+    <div class="sh"><span class="shn">04</span><h2 class="sht">Skills & Stack</h2><div class="shr"></div></div>
+    <div class="sk-layout">
+      <div>
+        <p class="sk-quote">"In-depth technical knowledge with a focus on big data technologies: Spark, SQL, Data Lakes, Cloud."</p>
+      </div>
+      <div class="skg">
+        <div>
+          <div class="skgl">Big Data & Cloud</div>
+          <div class="skgt">
+            <span class="st hi">Spark</span>
+            <span class="st hi">SQL</span>
+            <span class="st hi">Data Lakes</span>
+            <span class="st hi">AWS</span>
+            <span class="st hi">Azure</span>
+            <span class="st hi">GCP</span>
+            <span class="st hi">Cloud Computing Architectures</span>
+            <span class="st">Data Warehousing</span>
+            <span class="st">Distributed Systems</span>
+            <span class="st">Data Pipelines</span>
+          </div>
+        </div>
+        <div>
+          <div class="skgl">ML Platform & Data Mesh</div>
+          <div class="skgt">
+            <span class="st hi">Data Mesh Integration</span>
+            <span class="st hi">ML Model Development</span>
+            <span class="st hi">Feature Engineering</span>
+            <span class="st hi">Model Training Pipelines</span>
+            <span class="st">Data Connectivity</span>
+            <span class="st">Data Exploration</span>
+            <span class="st">Entitlement Management</span>
+            <span class="st">Model Risk</span>
+          </div>
+        </div>
+        <div>
+          <div class="skgl">Product & Engineering</div>
+          <div class="skgt">
+            <span class="st hi">Product Strategy & Vision</span>
+            <span class="st hi">Product Backlog</span>
+            <span class="st hi">Discovery & Ideation</span>
+            <span class="st">Requirements Definition</span>
+            <span class="st">Python</span>
+            <span class="st">REST APIs</span>
+            <span class="st">CI/CD · Jenkins · Docker</span>
+            <span class="st">Agile / SAFe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-sec">
+  <div class="con">
+    <div class="sh"><span class="shn">05</span><h2 class="sht">Education</h2><div class="shr"></div></div>
+    <div class="edu-g">
+      <div class="ec">
+        <div class="ed2">Master of Science — Information Technology</div>
+        <div class="es">University of Denver · Currently enrolled</div>
+        <div class="er2"><span class="eg">GPA 3.97 / 4.0</span><span class="edt2">Aug 2024 – May 2026</span></div>
+      </div>
+      <div class="ec">
+        <div class="ed2">Bachelor of Engineering — Computer Science</div>
+        <div class="es">Anna University</div>
+        <div class="er2"><span class="eg">GPA 3.8 / 4.0</span><span class="edt2">Aug 2017 – May 2021</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="ct-sec" id="contact">
+  <div class="con">
+    <div class="ct-ey">Open to opportunities</div>
+    <h2 class="ct-h">Building the data platform that powers<br><em>enterprise ML at scale.</em></h2>
+    <p class="ct-sub">Available for PM roles in AI/ML Model Development Platform · New York, NY</p>
+    <div class="ct-links">
+      <a href="mailto:kiruthikavenkat2704@gmail.com" class="cl">✉ &nbsp;kiruthikavenkat2704@gmail.com</a>
+      <a href="tel:+17208135590" class="cl">✆ &nbsp;(720) 813-5590</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="fn">Kiruthika Venkatesan</span>
+  <span class="fr">PM · AI/ML Model Dev Platform · Portfolio 2026</span>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*90);});
+},{threshold:.07});
+document.querySelectorAll('.ei,.pc').forEach(el=>obs.observe(el));
+
+const secs=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nr a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-150)cur=s.id;});
+  links.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+});
+</script>
+</body>
+</html>
